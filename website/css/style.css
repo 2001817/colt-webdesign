@@ -86,7 +86,7 @@ a{
 
 /* This line begins the (only) stuffs.html styling*/
 
-#earnings, #earnings2, #xtra{
+#earnings, #earnings2, #earnings3, #earnings4, #xtra{
     color: rgb(89, 89, 89);
     font-size: 30px;
     margin-bottom: 5px;
@@ -94,7 +94,7 @@ a{
     font-family: Verdana;
     display: inline-block;
 }
-#earnings2{float: right;}
+#earnings2, #earnings4{float: right;}
 
 .grid{
     display: grid;
@@ -105,8 +105,8 @@ a{
     "header header"
     "left right"
     "left right"
+    "row2 row2"
     "footer footer";
-    grid-column: auto auto;
 }
 
 
@@ -150,11 +150,12 @@ so i have a bottom border for it */
     border-style: none none solid;
 }
 
-.footer{
-    border-style: solid none none;
-    grid-area: footer;
+.row2{
+    grid-area: row2;
+    border-style: solid none dashed;
+    border-bottom-color: rgb(255, 81, 0);
 }
 
-.upper{
-    border: none none solid;
+.footer{
+    grid-area: footer;
 }

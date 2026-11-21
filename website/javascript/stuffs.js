@@ -22,9 +22,10 @@ function check(num, bool){
     if(num >= 1000000){
         // update reset button's given multiplier, as it depends on the money you have.
         // truncate before dividing by the full 1 million, so that you keep 1 decimal place.
-        let perm = Math.trunc(num/100000);
-        perm /= 10;
-        
+        // NVM, just realised that breaks a whole lotta shit
+        let perm = Math.trunc(num/1000000);
+        //perm /= 10;
+
         document.getElementById("reset").innerHTML = "RESET, but gain permanent boost (+" + perm + "x) <br>(depends on amount of money at reset)<br>1,000,000 dollars for starter."
         if(bool == 1){return perm}
     }
@@ -33,7 +34,7 @@ function check(num, bool){
 
 
 // don't use ^ for exponent, also the 1 + add screws stuff up because it isn't BigInt
-let earn = ((mult * add) ** exp);
+let earn = ((mult * add) * perm_mult);
 button.addEventListener("click", function(){
     cash += earn;
     document.getElementById("clicker").innerHTML = "monies: " + String(comma(cash)) + "<br>click for $$$";
@@ -74,31 +75,34 @@ function comma(num){
 //use for every upgrade button, so make it flexible... maybe it's gotten too flexible.
 function buy(ID, price, addition, multiply, power, A, B, C, msg, P, speed, P_double){
   // price will eventually get too expensive to buy
-    if (price <= cash){
-      cash -= price;
+  if (price <= cash){
+    cash -= price;
 
-      passive_double *= P_double
-      income += P;
-      time *= speed;
-      time = Math.round(time);
-      document.getElementById("earnings2").innerHTML = "passive gain per " + String((time/1000) + " seconds: $" + comma(income * passive_double));
+    passive_double *= P_double
+    income += P;
+    time *= speed;
+    time = Math.round(time);
+    document.getElementById("earnings2").innerHTML = "passive gain per " + String((time/1000) + " seconds: $" + comma(income * passive_double * perm_mult));
 
-      add += A;
-      mult *= B;
-      exp = C;
+    add += A;
+    mult *= B;
+    exp = C;
 
-      earn = ((mult * add) ** exp);
-      document.getElementById("earnings").innerHTML = "money per click: $" + comma(earn);
+    earn = ((mult * add) * perm_mult);
+    document.getElementById("earnings").innerHTML = "money per click: $" + comma(earn);
 
-      // this does not update the given price variable, just the temporary variable.
-      // price must be sent back to the code asking for it to update the actual price (ex: price1)
-      price = ((price + addition) * multiply ) ** power;
-      price = Math.round(price);
+    // this does not update the given price variable, just the temporary variable.
+    // price must be sent back to the code asking for it to update the actual price (ex: price1)
+    price = ((price + addition) * multiply ) ** power;
+    price = Math.round(price);
 
-      // each button must have slightly different messages
-      document.getElementById(ID).innerHTML = msg + "<br>" + comma(price) + " monies";
-      button.innerHTML = "monies: " + comma(cash) + "<br>click for $$$";
-;
+    // each button must have slightly different messages
+    document.getElementById(ID).innerHTML = msg + "<br>" + comma(price) + " monies";
+    button.innerHTML = "monies: " + comma(cash) + "<br>click for $$$";
+
+    // update formula
+    document.getElementById("earnings3").innerHTML = "Click Formula: (" + add + " * " + mult + ") * " + perm_mult + " = " + earn + " monies";
+
   }// this must be outside if statement. otherwise every time it fails price becomes undefined
   if (speed > 0) { setintervalfix() }
   return price;
@@ -121,7 +125,7 @@ document.getElementById("upg3").addEventListener("click", function(){
 });
 
 function workers(){
-    cash += (income * passive_double);
+    cash += (income * passive_double * perm_mult);
     button.innerHTML = "monies: " + comma(cash) + "<br>click for $$$";
     // run check for RESET
     check(cash, 0);
@@ -155,14 +159,42 @@ document.getElementById("passive_speed").addEventListener("click", function () {
 });
 
 document.getElementById("passive_double").addEventListener("click", function(){
-    price7 = buy("passive_double", price7, 3, 2.4, 1, 0, 1, 1, "double worker efficency", 0, 1, 2);
+    price7 = buy("passive_double", price7, 3, 4, 1, 0, 1, 1, "double worker efficency", 0, 1, 2);
 });
 
 
 // RESET BUTTON
 document.getElementById("reset").addEventListener("click", function(){
-    if(cash >= price5){
-        cash = 0;
-        
-    }
+  if (cash >= price5) {
+    // great reset, other than price5 because it's never gonna change
+
+    income = 0; time = 2000; passive_double = 1;
+    mult = 1; add = 1; exp = 1;
+    clearInterval(income_time);
+
+    price1 = 1;
+    price2 = 2000;
+    price3 = 30;
+    price4 = 450;
+    price6 = 100;
+    price7 = 1200;
+
+    // lazy coding
+    document.getElementById("earnings").innerHTML = "money per click: $1";
+    document.getElementById("earnings2").innerHTML = "passive gain per 2 seconds: $0";
+    document.getElementById("clicker").innerHTML = "monies: 0<br>click for $$$";
+    document.getElementById("upg1").innerHTML = "+1 cash per click<br>1 money";
+    document.getElementById("upg3").innerHTML = "+5 cash per click<br>100 monies";
+    document.getElementById("upg2").innerHTML = "double cash per click<br>2000 monies";
+    document.getElementById("passive1").innerHTML = "hire workers<br>30 monies";
+    document.getElementById("passive_speed").innerHTML = "upgrade worker speed<br>450 monies";
+    document.getElementById("passive_double").innerHTML = "double worker efficency<br>1200 monies";
+
+    perm_mult += check(cash, 1);
+    earn = ((mult * add) * perm_mult);
+    document.getElementById("earnings3").innerHTML = "Click Formula: (" + add + " * " + mult + ") * " + perm_mult + " = " + earn + " monies";
+    // bad bandaid fix
+    document.getElementById("reset").innerHTML = "RESET, but gain permanent boost<br>(depends on amount of money at reset)<br>1,000,000 dollars for starter."
+    cash = 0;
+  }
 });
