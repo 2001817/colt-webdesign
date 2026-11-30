@@ -2,7 +2,7 @@
 // just incase new features are added
 
 const button = document.getElementById("clicker")
-let cash = 1500000;
+let cash = 0;
 let mult = 1; let add = 1; let exp = 1; // grouped because they are for 1 formula
 
 let price1 = 1; // add +1 click
