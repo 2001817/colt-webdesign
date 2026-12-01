@@ -13,6 +13,9 @@ let current_turn = "player";
 
 function bot_turn(){
     // for as long as I get an already taken space, regenerate another number, it's only 1 in 9 so it shoudn't be a problem
+    // edit: 1/9 is a problem...
+
+    // generate a list of the (un)-taken spaces then pick from that
     let space_taken = true;
     while(space_taken==true){
         //generate new row and collumn to check
@@ -30,7 +33,7 @@ function bot_turn(){
         if(final2 == 0){final2 += 1}
 
         console.log(final + "" + final2);
-        if(document.getElementById((final + "" + final2)).innerHTML==''){document.getElementById((final + "" + final2)).innerHTML="O"; space_taken=false}
+        if(document.getElementById((final + "" + final2)).innerHTML==' '){document.getElementById((final + "" + final2)).innerHTML="O"; space_taken=false}
         
     }
 };
@@ -40,7 +43,7 @@ function turn(ID){
         if(ID.innerHTML==''){
             ID.innerHTML="X";
         }
-    bot_turn()
+    //bot_turn()
     }
 }
 

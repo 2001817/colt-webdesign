@@ -2,9 +2,28 @@
 aside{display:inline-block;}
 .top, .mid, .bot{
     text-align: center;
+    height: 50px
 }
 
-.game2_main{margin-top: 5%; margin-bottom: 5%;}
+.game2_main{
+     display:grid;
+    border: dashed black;
+    -ms-grid-column-align: center;
+    grid-template-columns: 50px 50px 50px;
+    grid-template-rows: 50px 50px 50px;
+    margin-top: 5%; margin-bottom: 5%;
+}
+
+/*IMPORTANT NOTE*/
+/* the buttons only have problems with adding text WHEN:
+they are irreversibly connected to eachother.
+if i stop using 3 divs, maybe fix, idk. since grid?
+
+
+fixed! i'm rightttt
+*/
+
+
 .game2_main button{
     width: 40px;
     height: 40px;
@@ -19,7 +38,14 @@ aside{display:inline-block;}
     height: 50px;
 }
 
+
+
+
+
+
 /*------------------------*/
+
+
 #clicker{
     width: 100px;
     height: 100px;
