@@ -1,28 +1,20 @@
 /* newwww stufffff game 2*/
-aside{display:inline-block;}
-.top, .mid, .bot{
-    text-align: center;
-    height: 50px
-}
 
 .game2_main{
-     display:grid;
-    border: dashed black;
-    -ms-grid-column-align: center;
+    display:grid;
+    place-content: center;
     grid-template-columns: 50px 50px 50px;
     grid-template-rows: 50px 50px 50px;
     margin-top: 5%; margin-bottom: 5%;
 }
 
 /*IMPORTANT NOTE*/
-/* the buttons only have problems with adding text WHEN:
+/* the buttons only have problems with adding text and sliding WHEN:
 they are irreversibly connected to eachother.
 if i stop using 3 divs, maybe fix, idk. since grid?
 
-
 fixed! i'm rightttt
 */
-
 
 .game2_main button{
     width: 40px;
@@ -34,13 +26,15 @@ fixed! i'm rightttt
 .game2_main h1{
     text-align: center;
 }
+
 .game2_main div{
     height: 50px;
 }
 
-
-
-
+#footer_game2{
+    border: rgb(255, 81, 0);
+    border-style: dashed none none;
+}
 
 
 /*------------------------*/
