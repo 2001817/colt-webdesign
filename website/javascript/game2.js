@@ -7,9 +7,38 @@ const btn_23 = document.getElementById("23");
 const btn_31 = document.getElementById("31");
 const btn_32 = document.getElementById("32");
 const btn_33 = document.getElementById("33");
-
+let winner;
 // setup game
 let current_turn = "player";
+
+function win(){
+    // let me lay this out as a grid so that it's more ovbious
+
+    // IF: in same row, column, or diagonal
+    // x x x    x _ _   x _ _
+    // _ _ _    x _ _   _ x _
+    // _ _ _    x _ _   _ _ x
+
+    // win
+    // must have all possible combinations of win (FUCK!!!!!!!)
+
+
+    // oh my god it works perfectly and somehow has not ended in destruction and chaos
+    for(let combos_hor = 3; combos_hor > 0; combos_hor--){
+        if(
+            document.getElementById(combos_hor + "" + 1).innerHTML +
+            document.getElementById(combos_hor + "" + 2).innerHTML + 
+            document.getElementById(combos_hor + "" + 3).innerHTML == "XXX" // player win condition
+        ){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+
+        // do it again but for the AI
+        else if(
+            document.getElementById(combos_hor + "" + 1).innerHTML +
+            document.getElementById(combos_hor + "" + 2).innerHTML + 
+            document.getElementById(combos_hor + "" + 3).innerHTML == "OOO" // player win condition
+        ){winner = "CPU"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+    }
+}
 
 function bot_turn(){
     // for as long as I get an already taken space, regenerate another number, it's only 1 in 9 so it shoudn't be a problem
@@ -39,20 +68,23 @@ function bot_turn(){
 };
 
 function turn(ID){
+    //if winner; dont();
+    if(winner != undefined){return}
+
     if(current_turn == "player"){
         if(ID.innerHTML==''){
             ID.innerHTML="X";
         }
     let bot_time = false;
-    //don't call bot. it will freeze up your computer
 
-    //THIS LOOP WILL KILL YOUR PC??!? WHY
+    // dumb ez err fix that got me stuck for hours here (button.shift())
     let button = ["11","12","13","21","22","23","31","32","33"];
-    if(document.getElementById(button[0]).innerHTML == ""){
-        //if space free; bot time true
-        bot_time = true;
-        button.shift();
+    while(button[0] != undefined){
+        if(document.getElementById(button[0]).innerHTML == ""){bot_time = true}
+        button.shift()
     }
+
+    win();
 
 
     if(bot_time == true){bot_turn()}
@@ -71,4 +103,3 @@ btn_23.addEventListener("click", function(){turn(btn_23)});
 btn_31.addEventListener("click", function(){turn(btn_31)});
 btn_32.addEventListener("click", function(){turn(btn_32)});
 btn_33.addEventListener("click", function(){turn(btn_33)});
-
