@@ -45,16 +45,15 @@ function turn(ID){
         }
     let bot_time = false;
     //don't call bot. it will freeze up your computer
-    let button = ["11","12","13","21","22","23","31","32","33"];
-    while(button[0] != [""]){
-        // check if spaces taken
-        if(document.getElementById(button[0]).innerHTML == ""){
-            //if space free; bot time true
-            bot_time = true;
-            button.shift();
-        }
 
+    //THIS LOOP WILL KILL YOUR PC??!? WHY
+    let button = ["11","12","13","21","22","23","31","32","33"];
+    if(document.getElementById(button[0]).innerHTML == ""){
+        //if space free; bot time true
+        bot_time = true;
+        button.shift();
     }
+
 
     if(bot_time == true){bot_turn()}
     }
