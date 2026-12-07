@@ -29,12 +29,6 @@ fixed! i'm rightttt
 .game2_main div{
     height: 50px;
 }
-
-#footer_game2{
-
-}
-
-
 /*------------------------*/
 
 
@@ -176,4 +170,6 @@ so i have a bottom border for it */
 
 .footer{
     grid-area: footer;
+    /*don't know why but the bottom has a small white area, gotta fix it*/
+    margin-bottom: -19px;
 }
