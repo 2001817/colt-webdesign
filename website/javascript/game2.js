@@ -9,7 +9,6 @@ const btn_32 = document.getElementById("32");
 const btn_33 = document.getElementById("33");
 let winner;
 // setup game
-let current_turn = "player";
 
 function win(){
     // let me lay this out as a grid so that it's more ovbious
@@ -24,27 +23,54 @@ function win(){
 
 
     // oh my god it works perfectly and somehow has not ended in destruction and chaos
+    // this is the HORIZONTAL LOOP:
     for(let combos_hor = 3; combos_hor > 0; combos_hor--){
         if(
+            // search row X, collumn 1, 2 and 3. add them up. if XXX, win. this works for all horizontal possibilities.
             document.getElementById(combos_hor + "" + 1).innerHTML +
             document.getElementById(combos_hor + "" + 2).innerHTML + 
             document.getElementById(combos_hor + "" + 3).innerHTML == "XXX" // player win condition
         ){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
 
         // do it again but for the AI
-        else if(
+        if(
             document.getElementById(combos_hor + "" + 1).innerHTML +
             document.getElementById(combos_hor + "" + 2).innerHTML + 
-            document.getElementById(combos_hor + "" + 3).innerHTML == "OOO" // player win condition
+            document.getElementById(combos_hor + "" + 3).innerHTML == "OOO" // CPU win condition
         ){winner = "CPU"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
     }
+
+    //copypaste and change slightly for verticals. also works for all vertical positions.
+
+    for(let combos_vert = 3; combos_vert > 0; combos_vert--){
+        if(
+            //instead, search row 1,2,3, and collumn X.
+            document.getElementById(1 + "" + combos_vert).innerHTML +
+            document.getElementById(2 + "" + combos_vert).innerHTML + 
+            document.getElementById(3 + "" + combos_vert).innerHTML == "XXX" // player win condition
+        ){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+
+        // do it again but for the AI
+        if(
+            document.getElementById(1 + "" + combos_vert).innerHTML +
+            document.getElementById(2 + "" + combos_vert).innerHTML + 
+            document.getElementById(3 + "" + combos_vert).innerHTML == "OOO" // CPU win condition
+        ){winner = "CPU"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+    }
+
+    // this function really is quite colossal, but i think it's smaller than if I tried to check everything at once, no loops.
+    // LAST CHECK, THE 2 DIAGONALS
+    if(document.getElementById("11") + document.getElementById("22") + document.getElementById("33") == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+    if(document.getElementById("13") + document.getElementById("22") + document.getElementById("31") == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+
+    if(document.getElementById("11") + document.getElementById("22") + document.getElementById("33") == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+    if(document.getElementById("13") + document.getElementById("22") + document.getElementById("31") == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+
 }
-
+//chatgpt predecessor be like
 function bot_turn(){
-    // for as long as I get an already taken space, regenerate another number, it's only 1 in 9 so it shoudn't be a problem
-    // edit: 1/9 is a problem...
-
-    // generate a list of the (un)-taken spaces then pick from that
+    // for as long as I get an already taken space, regenerate another number, it's only 1 in 9 so it shoudn't be a problem.
+    // there is check for 0 spaces available too, under turn func.
     let space_taken = true;
     while(space_taken==true){
         //generate new row and collumn to check
@@ -63,31 +89,31 @@ function bot_turn(){
 
         console.log(final + "" + final2);
         if(document.getElementById((final + "" + final2)).innerHTML==''){document.getElementById((final + "" + final2)).innerHTML="O"; space_taken=false}
-        
+        win();
     }
 };
 
 function turn(ID){
-    //if winner; dont();
+    //if winner exists, die
     if(winner != undefined){return}
 
-    if(current_turn == "player"){
-        if(ID.innerHTML==''){
-            ID.innerHTML="X";
+    if(ID.innerHTML==''){
+        ID.innerHTML="X";
+    
+        let bot_time = false;
+
+        // dumb ez err fix that got me stuck for hours here (button.shift())
+        let button = ["11","12","13","21","22","23","31","32","33"];
+        while(button[0] != undefined){
+            if(document.getElementById(button[0]).innerHTML == ""){bot_time = true}
+            button.shift() // put it inside so it always shifts!!!! don't let it freeze your browser!!!
         }
-    let bot_time = false;
 
-    // dumb ez err fix that got me stuck for hours here (button.shift())
-    let button = ["11","12","13","21","22","23","31","32","33"];
-    while(button[0] != undefined){
-        if(document.getElementById(button[0]).innerHTML == ""){bot_time = true}
-        button.shift()
-    }
-
-    win();
-
-
-    if(bot_time == true){bot_turn()}
+        win(); // check for winner again. stops bot from placing after game already over.
+        if(winner != undefined){return}
+        // call bot
+        if(bot_time == true){bot_turn()}
+        // I realise now that it must also call WIN after the bot does something, but ill put that in the actual bot function.
     }
 }
 
