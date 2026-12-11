@@ -60,11 +60,11 @@ function win(){
 
     // this function really is quite colossal, but i think it's smaller than if I tried to check everything at once, no loops.
     // LAST CHECK, THE 2 DIAGONALS
-    if(document.getElementById("11") + document.getElementById("22") + document.getElementById("33") == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
-    if(document.getElementById("13") + document.getElementById("22") + document.getElementById("31") == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+    if(document.getElementById("11").innerHTML + document.getElementById("22").innerHTML + document.getElementById("33").innerHTML == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
+    if(document.getElementById("13").innerHTML + document.getElementById("22").innerHTML + document.getElementById("31").innerHTML == "XXX"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU WIN!"}
 
-    if(document.getElementById("11") + document.getElementById("22") + document.getElementById("33") == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
-    if(document.getElementById("13") + document.getElementById("22") + document.getElementById("31") == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+    if(document.getElementById("11").innerHTML + document.getElementById("22").innerHTML + document.getElementById("33").innerHTML == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
+    if(document.getElementById("13").innerHTML + document.getElementById("22").innerHTML + document.getElementById("31").innerHTML == "OOO"){winner = "player"; document.getElementById("AAA").innerHTML = "YOU LOSEEEE!"}
 
 }
 //chatgpt predecessor be like
