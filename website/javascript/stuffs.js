@@ -1,7 +1,7 @@
 // future proof
 // just incase new features are added
 
-const button = document.getElementById("clicker")
+const button = document.getElementById("clicker");
 let cash = 0;
 let mult = 1; let add = 1; let exp = 1; // grouped because they are for 1 formula
 
@@ -16,6 +16,7 @@ let price7 = 1200; // double passive income
 let income = 0; let time = 2000; let passive_double = 1; // passive income group
 
 let perm_mult = 1;
+console.log(document.getElementById("clicker"));
 
 // RESET BUTTON //
 function check(num, bool){

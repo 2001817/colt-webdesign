@@ -96,7 +96,9 @@ img{
 }
 
 a{
-    padding-left:10px;
+    margin-left:6px;
+    padding-left: 2px;
+    padding-right: 2px;
 }
 
 /* This line begins the (only) stuffs.html styling*/
@@ -181,8 +183,10 @@ so i have a bottom border for it */
 /*this stuff is all kinda moved around and randomized yknow*/
 /*links*/
 .linkbar{
-    padding-top: 5px;
-    padding-bottom: 5px;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    height: 35px;
     margin-bottom: 15px;
     /*GRADIENT IS NOT CLASSIFIED AS A COLOR*/
     background: linear-gradient(to left, rgb(110, 35, 0), rgb(255, 81, 0));
@@ -190,4 +194,12 @@ so i have a bottom border for it */
 
 .linkbar a{
     color:white;
+    display: inline-block;
+}
+
+.currentpage{
+    border: solid 2px black;
+    align-it;
+    background: linear-gradient(to left, rgb(140, 140, 140), rgb(0, 0, 0));
+    height: 20px;
 }
