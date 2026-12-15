@@ -69,6 +69,9 @@ footer{
 body{
     background-color: rgb(255, 255, 255);
     border: medium solid rgb(255, 81, 0);
+    border-right-color: rgb(110, 35, 0);
+    border-bottom-color: rgb(170, 54, 0);
+    border-top-color: rgb(170, 54, 0);
     /* padding would be here but it breaks the full line of color across the screen */
 }
 h1, p, blockquote, pre{
